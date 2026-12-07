@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+
+  --color-tone-tech: var(--tone-tech);
+  --color-tone-tech-foreground: var(--tone-tech-foreground);
+  --color-tone-sage: var(--tone-sage);
+  --color-tone-sage-foreground: var(--tone-sage-foreground);
+  --color-tone-ocean: var(--tone-ocean);
+  --color-tone-ocean-foreground: var(--tone-ocean-foreground);
+  --color-tone-sand: var(--tone-sand);
+  --color-tone-sand-foreground: var(--tone-sand-foreground);
+  --color-tone-clay: var(--tone-clay);
+  --color-tone-clay-foreground: var(--tone-clay-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #faf9f6;
+  --foreground: #141413;
+  --card: #ffffff;
+  --card-foreground: #141413;
+  --popover: #ffffff;
+  --popover-foreground: #141413;
+  --primary: #1b4332;
+  --primary-foreground: #f3f6f2;
+  --secondary: #f1efea;
+  --secondary-foreground: #141413;
+  --muted: #f1efea;
+  --muted-foreground: #5c5a55;
+  --accent: #e8efe9;
+  --accent-foreground: #1b4332;
+  --destructive: #b3261e;
+  --border: #e5e2dc;
+  --input: #e5e2dc;
+  --ring: #1b4332;
+  --highlight: #c85a32;
+  --highlight-foreground: #ffffff;
+
+  --tone-tech: #e7eaf3;
+  --tone-tech-foreground: #33406a;
+  --tone-sage: #e4ece2;
+  --tone-sage-foreground: #3a5a3d;
+  --tone-ocean: #e0ecee;
+  --tone-ocean-foreground: #2c5664;
+  --tone-sand: #f2ebdc;
+  --tone-sand-foreground: #6a5226;
+  --tone-clay: #f6e5dc;
+  --tone-clay-foreground: #8a3d21;
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #121211;
+  --foreground: #f2f0eb;
+  --card: #1b1b19;
+  --card-foreground: #f2f0eb;
+  --popover: #1b1b19;
+  --popover-foreground: #f2f0eb;
+  --primary: #86c7a1;
+  --primary-foreground: #0d2218;
+  --secondary: #252522;
+  --secondary-foreground: #f2f0eb;
+  --muted: #252522;
+  --muted-foreground: #aaa79f;
+  --accent: #1d2b24;
+  --accent-foreground: #a9d8bb;
+  --destructive: #f2867d;
+  --border: #302f2b;
+  --input: #302f2b;
+  --ring: #86c7a1;
+  --highlight: #e8875f;
+  --highlight-foreground: #1a0d07;
+
+  --tone-tech: #242a3d;
+  --tone-tech-foreground: #bac3e8;
+  --tone-sage: #233026;
+  --tone-sage-foreground: #b6d2b5;
+  --tone-ocean: #1e3036;
+  --tone-ocean-foreground: #a9d0db;
+  --tone-sand: #342d1f;
+  --tone-sand-foreground: #e2cda0;
+  --tone-clay: #3a251e;
+  --tone-clay-foreground: #ecb49c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
